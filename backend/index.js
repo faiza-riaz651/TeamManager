@@ -3,7 +3,12 @@ import { connectDb } from "./config/dbConnector.js";
 import dotenv from "dotenv";
 dotenv.config();
 import path from "node:path";
+import userRouter from "./routers/userRouter.js";
+import "./middlewares/passport.js";
 import cors from "cors";
+import passport from "passport";
+import session from "express-session";
+import MongoStore from "connect-mongo";
 import { fileURLToPath } from "url";
 
 // making an express app
@@ -20,6 +25,35 @@ app.use(
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
   }),
 );
+
+// setting session from express-session
+app.set("trust proxy", 1);
+
+app.use(
+  session({
+    secret: process.env.SECRET,
+    resave: false,
+    saveUninitialized: false,
+    store: MongoStore.create({
+      mongoUrl: process.env.DB_URL,
+      collectionName: "UserSession",
+    }),
+    cookie: {
+      maxAge: 1000 * 60 * 60 * 24,
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+    },
+  }),
+);
+
+// setting  the  passport session strategy
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+// routers
+app.use("/api/users", userRouter);
 
 //port from env
 const port = process.env.PORT;

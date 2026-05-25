@@ -3,10 +3,11 @@ import { hashPassword, confirmPassword } from "./password.js";
 import passport from "passport";
 const createUser = async (req, res, next) => {
   try {
-    const { name, email, password, phoneNo } = req.body;
+    const { name, email, password, phoneNo, role } = req.body;
     // json obj become data--->obj nmaed data nd its key,val pairs can be accessed by .
     if (!name) return res.status(400).json({ error: "Please enter Name" });
     if (!email) return res.status(400).json({ error: "Please enter Emial" });
+    if (!role) return res.status(400).json({ error: "Please enter Role" });
     if (!password)
       return res.status(400).json({ error: "Please enter Password" });
     if (!phoneNo)
@@ -19,7 +20,7 @@ const createUser = async (req, res, next) => {
       email,
       password: hashedPass,
       phoneNo,
-      isAdmin: req.body?.isAdmin,
+      role,
     });
 
     req.login(user, function (err) {

@@ -1,0 +1,38 @@
+import { User } from "../models/userModel.js";
+import { hashPassword, confirmPassword } from "../utils/password.js";
+import passport from "passport";
+const createUser = async (req, res, next) => {
+  try {
+    const { name, email, role, password, phoneNo } = req.body;
+    // json obj become data--->obj nmaed data nd its key,val pairs can be accessed by .
+    if (!name) return res.status(400).json({ error: "Please enter Name" });
+    if (!email) return res.status(400).json({ error: "Please enter Emial" });
+    if (!role) return res.status(400).json({ error: "Please enter role" });
+    if (!password)
+      return res.status(400).json({ error: "Please enter Password" });
+    if (!phoneNo)
+      return res.status(400).json({ error: "Please enter phoneNo" });
+
+    const hashedPass = await hashPassword(password);
+
+    const user = await User.create({
+      name,
+      email,
+      password: hashedPass,
+      phoneNo,
+      role,
+    });
+
+    req.login(user, function (err) {
+      if (err) {
+        return next(err);
+      }
+
+      return res.status(201).json({ data: user });
+    });
+  } catch (error) {
+    return res.status(500).send(error.message);
+  }
+};
+
+export { createUser };
