@@ -98,7 +98,7 @@ const Login = () => {
         </div>
 
         <button
-          className="p-3 text-lg font-semibold rounded-md bg-gray-800 mt-3 hover:bg-gray-200 hover:text-gray-800 w-[10rem] ml-6  "
+          className="p-3 text-lg font-semibold rounded-md bg-gray-800 mt-3 hover:bg-gray-200 hover:text-gray-800 w-[10rem]   "
           type="submit"
         >
           Login
