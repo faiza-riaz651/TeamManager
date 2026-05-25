@@ -6,12 +6,17 @@ import { createBrowserRouter } from "react-router";
 import { Provider } from "react-redux";
 import { RouterProvider } from "react-router-dom";
 import { store } from "./redux/store.js";
+import Register from "./pages/Users/Register.jsx";
+import Login from "./pages/Users/Login.jsx";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
-    children: [],
+    children: [
+      { path: "/register", element: <Register /> },
+      { path: "/login", element: <Login /> },
+    ],
   },
 ]);
 
