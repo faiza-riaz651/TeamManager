@@ -51,4 +51,17 @@ const logoutUser = (req, res, next) => {
   });
 };
 
-export { createUser, logoutUser };
+const viewAllUsersByAdmin = async (req, res, next) => {
+  try {
+    const allUsers = await User.find({});
+    if (allUsers.length === 0) {
+      return res.status(404).json({ message: "No Users in DB" });
+    }
+    const users = allUsers?.filter((user) => user?.role !== "Admin");
+    return res.status(200).send(users);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export { createUser, logoutUser, viewAllUsersByAdmin };

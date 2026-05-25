@@ -1,5 +1,9 @@
 import express from "express";
-import { createUser, logoutUser } from "../controllers/userController.js";
+import {
+  createUser,
+  logoutUser,
+  viewAllUsersByAdmin,
+} from "../controllers/userController.js";
 import passport from "passport";
 import { isAuthenticated, isAdmin } from "../middlewares/roleBasedAccess.js";
 
@@ -41,4 +45,8 @@ userRouter.post("/login", (req, res, next) => {
 });
 
 userRouter.route("/logout").post(logoutUser);
+
+userRouter
+  .route("/admin/users")
+  .get(isAuthenticated, isAdmin, viewAllUsersByAdmin);
 export default userRouter;

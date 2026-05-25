@@ -15,7 +15,8 @@ export const isAuthorized = (req, res, next) => {
 };
 
 export const isAdmin = (req, res, next) => {
-  if (req.user.role === "Admin") {
+  if (req?.user?.role === "Admin") {
+    console.log(req.user.role);
     next();
   } else {
     res.status(403).json({ error: "Forbidden" });

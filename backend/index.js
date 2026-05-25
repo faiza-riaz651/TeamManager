@@ -65,7 +65,7 @@ connectDb(process.env.DB_URL);
 
 // global error handler
 app.use((err, req, res, next) => {
-  console.log(err.status, err.message);
+  console.log(err.status, err.message, err);
   return res.send(err);
 });
 
