@@ -6,14 +6,6 @@ export const isAuthenticated = (req, res, next) => {
   }
 };
 
-export const isAuthorized = (req, res, next) => {
-  if (req.user._id === req.params.id) {
-    next();
-  } else {
-    res.status(403).json({ error: "Forbidden" });
-  }
-};
-
 export const isAdmin = (req, res, next) => {
   if (req?.user?.role === "Admin") {
     console.log(req.user.role);
@@ -27,7 +19,7 @@ export const isManager = (req, res, next) => {
   if (req.user.role === "Manager") {
     next();
   } else {
-    res.status(403).json({ error: "Forbidden" });
+    res.status(403).json({ error: `Forbidden ${req.user._id} ` });
   }
 };
 

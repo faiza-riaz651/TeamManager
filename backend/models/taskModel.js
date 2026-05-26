@@ -12,6 +12,7 @@ const taskSchema = new mongoose.Schema({
   },
 
   assingedTo: { type: Schema.Types.ObjectId, ref: "User", required: true },
+  team: { type: Schema.Types.ObjectId, ref: "Team", required: true },
   status: {
     type: String,
     enum: ["Completed", "In Progress", "Not Started"],

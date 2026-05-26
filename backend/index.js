@@ -10,6 +10,7 @@ import passport from "passport";
 import session from "express-session";
 import MongoStore from "connect-mongo";
 import { fileURLToPath } from "url";
+import teamRouter from "./routers/teamRouter.js";
 
 // making an express app
 const app = express();
@@ -54,14 +55,13 @@ app.use(passport.session());
 
 // routers
 app.use("/api/users", userRouter);
+app.use('/api/teams',teamRouter)
 
 //port from env
 const port = process.env.PORT;
 
 // connecting to DB
 connectDb(process.env.DB_URL);
-
-// routing
 
 // global error handler
 app.use((err, req, res, next) => {

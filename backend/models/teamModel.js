@@ -1,7 +1,12 @@
 import mongoose from "mongoose";
 
 const teamSchema = new mongoose.Schema({
-  name: { type: String, required: true },
+  teamName: { type: String, required: true, unique: true },
+  teamManager: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Team",
+    required: true,
+  },
   teamMembers: {
     type: [mongoose.Schema.Types.ObjectId],
     ref: "User",
