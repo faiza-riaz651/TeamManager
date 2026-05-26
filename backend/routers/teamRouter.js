@@ -1,10 +1,16 @@
 import express from "express";
-import { isAuthenticated, isManager } from "../middlewares/roleBasedAccess.js";
+import {
+  isAuthenticated,
+  isManager,
+  isAdmin,
+} from "../middlewares/roleBasedAccess.js";
 import {
   createTeam,
   addMemebrsToTeam,
   removeTeamMemeber,
   isTeamManager,
+  viewMyTeams,
+  allTeamsByAdmin,
   deleteTeam,
 } from "../controllers/teamControllers.js";
 const teamRouter = express.Router();
@@ -22,5 +28,9 @@ teamRouter
 teamRouter
   .route("/team/:_id")
   .delete(isAuthenticated, isManager, isTeamManager, deleteTeam);
+
+teamRouter.route("/allMyTeams").get(isAuthenticated, isManager, viewMyTeams);
+
+teamRouter.route("/allTeams").get(isAuthenticated, isAdmin, allTeamsByAdmin);
 
 export default teamRouter;

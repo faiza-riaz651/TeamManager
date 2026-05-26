@@ -89,10 +89,39 @@ const deleteTeam = async (req, res, next) => {
   }
 };
 
+const viewMyTeams = async (req, res, next) => {
+  try {
+    const teams = await Team.find({ teamManager: req.user._id }).populate(
+      "teamMembers",
+      "name",
+    );
+    if (teams.length === 0) {
+      return res.status(404).json({ message: "Not Teams Under You Yet!" });
+    }
+    return res.status(200).send(teams);
+  } catch (error) {
+    next(error);
+  }
+};
+
+const allTeamsByAdmin = async (req, res, user) => {
+  try {
+    const teams = await Team.find({}).populate("teamManager");
+    if (teams.length === 0) {
+      return res.status(404).json({ message: "Not Teams Yet!" });
+    }
+    return res.status(200).send(teams);
+  } catch (error) {
+    next(error);
+  }
+};
+
 export {
   createTeam,
   addMemebrsToTeam,
   removeTeamMemeber,
   isTeamManager,
   deleteTeam,
+  viewMyTeams,
+  allTeamsByAdmin,
 };

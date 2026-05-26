@@ -30,3 +30,11 @@ export const isStaff = (req, res, next) => {
     res.status(403).json({ error: "Forbidden" });
   }
 };
+
+export const isNotStaff = (req, res, next) => {
+  if (req.user.role !== "Technical Staff") {
+    next();
+  } else {
+    res.status(403).json({ error: "Forbidden" });
+  }
+};

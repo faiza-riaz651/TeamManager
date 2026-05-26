@@ -82,4 +82,37 @@ const deleteTask = async (req, res, next) => {
   }
 };
 
-export { createTask, deleteTask, updateTaskDeadline, updateTaskStatus };
+const viewAllTaskWithinTeam = async (req, res, next) => {
+  try {
+    const allTasksByTeam = await Task.find({ team: req.params.team }).populate(
+      "assignedTo",
+    );
+
+    if (allTasksByTeam.length === 0) {
+      return res.status(404).json({ message: "No Tasks Found!" });
+    }
+    return res.status(200).send(allTasksByTeam);
+  } catch (error) {
+    next(error);
+  }
+};
+
+const TasksUnderStaff = async (req, res, next) => {
+  try {
+    const allTasks = await Task.find({ assignedTo: req.user._id });
+    if (allTasks.length === 0) {
+      return res.status(200).json({ message: "No Tasks Under  You!" });
+    }
+    return res.status(200).send(allTasks);
+  } catch (error) {
+    next(error);
+  }
+};
+export {
+  createTask,
+  deleteTask,
+  updateTaskDeadline,
+  updateTaskStatus,
+  viewAllTaskWithinTeam,
+  TasksUnderStaff,
+};
