@@ -11,6 +11,7 @@ import session from "express-session";
 import MongoStore from "connect-mongo";
 import { fileURLToPath } from "url";
 import teamRouter from "./routers/teamRouter.js";
+import taskRouter from "./routers/taskRouters.js";
 
 // making an express app
 const app = express();
@@ -55,7 +56,8 @@ app.use(passport.session());
 
 // routers
 app.use("/api/users", userRouter);
-app.use('/api/teams',teamRouter)
+app.use("/api/teams", teamRouter);
+app.use("/api/tasks", taskRouter);
 
 //port from env
 const port = process.env.PORT;

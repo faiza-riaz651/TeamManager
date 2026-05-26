@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 const { Schema } = mongoose;
 
 const taskSchema = new mongoose.Schema({
-  name: { type: String, required: true },
+  taskName: { type: String, required: true },
   dueDate: { type: Date, required: true },
   description: { type: String },
   priority: {
@@ -11,7 +11,7 @@ const taskSchema = new mongoose.Schema({
     required: true,
   },
 
-  assingedTo: { type: Schema.Types.ObjectId, ref: "User", required: true },
+  assignedTo: { type: Schema.Types.ObjectId, ref: "User", required: true },
   team: { type: Schema.Types.ObjectId, ref: "Team", required: true },
   status: {
     type: String,
