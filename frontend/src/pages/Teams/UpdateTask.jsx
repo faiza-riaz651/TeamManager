@@ -3,6 +3,8 @@ import { LiaEdit } from "react-icons/lia";
 import { toast } from "react-toastify";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
+import Loader from "../../components/Loader.jsx";
+import ErrorHandler from "../../components/ErrorHandler.jsx";
 
 const UpdateTask = ({ _id, task, useUpdateTaskMutation }) => {
   const { pathname } = useLocation();
@@ -19,8 +21,10 @@ const UpdateTask = ({ _id, task, useUpdateTaskMutation }) => {
     }
   }, [task]);
 
-  const [updateTaskStatus] = useUpdateTaskMutation();
-  const [updateTaskDeadline] = useUpdateTaskMutation();
+  const [updateTaskStatus, { isLoading: loading, error: Error }] =
+    useUpdateTaskMutation();
+  const [updateTaskDeadline, { isLoading: loadingL, error: ErrorE }] =
+    useUpdateTaskMutation();
 
   const handleUpdateTaskStatus = async () => {
     try {
@@ -51,7 +55,8 @@ const UpdateTask = ({ _id, task, useUpdateTaskMutation }) => {
   };
 
   // console.log("updated task name:", name);
-
+  if (isLoading || loading) return <Loader />;
+  if (error || errorE) return <ErrorHandler error={error} />;
   return (
     <div>
       <LiaEdit

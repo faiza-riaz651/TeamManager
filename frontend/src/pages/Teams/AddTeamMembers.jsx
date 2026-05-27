@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import Select from "react-select";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-
+import ErrorHandler from "../../components/ErrorHandler.jsx";
+import Loader from "../../components/Loader.jsx";
 import { useAddTeamMembersMutation } from "../../redux/api/teamApiSlice.js";
 import { useGetAllStaffQuery } from "../../redux/api/userApiSlice.js";
 
@@ -17,7 +18,7 @@ const AddTeamMembers = () => {
 
   const { data: allStaffData } = useGetAllStaffQuery();
 
-  const [addTeamMembers, { isLoading }] = useAddTeamMembersMutation();
+  const [addTeamMembers, { isLoading, error }] = useAddTeamMembersMutation();
 
   // staff NOT already in team
   const availableStaff = allStaffData?.filter(
@@ -50,6 +51,9 @@ const AddTeamMembers = () => {
       );
     }
   };
+
+  if (isLoading) return <Loader />;
+  if (error) return <ErrorHandler error={error} />;
 
   return (
     <div className="bg-black/50 fixed flex flex-col items-center w-full h-full z-[1001] top-0 left-0 text-white gap-y-5">

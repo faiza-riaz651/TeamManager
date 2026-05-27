@@ -7,6 +7,8 @@ import { toast } from "react-toastify";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import Dashboard from "./Dashboard.jsx";
+import ErrorHandler from "./ErrorHandler.jsx";
+import Loader from "./Loader.jsx";
 
 const Nav = () => {
   const user = useSelector((state) => state.userInfo.user);
@@ -14,7 +16,7 @@ const Nav = () => {
   // console.log("user   from nav", user);
   const dispatch = useDispatch();
   const navigateTo = useNavigate();
-  const [logout] = useLogoutMutation();
+  const [logout, { isLoading, error, isError }] = useLogoutMutation();
   const handleLogout = async () => {
     try {
       const user = await logout().unwrap();
@@ -27,6 +29,9 @@ const Nav = () => {
       toast.error(error || error?.error || error?.status);
     }
   };
+  if (isLoading) return <Loader />;
+  if (error) return <ErrorHandler error={error} />;
+
   return (
     <div className="flex  h-16 bg-gray-800 text-white items-center  md:gap-x-40 p-4 relative w-full     ">
       <div className="text-xl  font-bold underline underline-offset-2 decoration-2 md:text-nowrap  ">
@@ -35,15 +40,7 @@ const Nav = () => {
       <div className="flex  items-center  justify-between gap-x-1    w-[80%] ">
         {user && (
           <>
-            <div className="border rounded-md w-[50%]   ">
-              <input
-                type="text"
-                placeholder="Search  tasks "
-                className="py-2.5 pl-4  md:w-full "
-              />
-            </div>
-
-            <div className="flex  gap-x-2 md:gap-x-10">
+            <div className="flex w-full  justify-end  gap-x-2 md:gap-x-10">
               <button className=" " to="logout" onClick={handleLogout}>
                 Logout
               </button>

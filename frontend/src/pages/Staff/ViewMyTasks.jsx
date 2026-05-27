@@ -1,10 +1,15 @@
 import React from "react";
 import { useGetTasksUnderStaffQuery } from "../../redux/api/taskApiSlice.js";
 import TaskCard from "../Teams/TaskCard.jsx";
+import Loader from "../../components/Loader.jsx";
+import ErrorHandler from "../../components/ErrorHandler.jsx";
 
 const ViewMyTasks = () => {
-  const { data: allTasks } = useGetTasksUnderStaffQuery();
-  console.log("ttasks", allTasks);
+  const { data: allTasks, isLoading, error } = useGetTasksUnderStaffQuery();
+
+  if (isLoading) return <Loader />;
+  if (error) return <ErrorHandler error={error} />;
+
   return (
     <div>
       <div className="flex ml-2 mt-5  md:justify-center  text-lg  font-bold  text-gray-800  underline underline-offset-2 decoration-2 ">

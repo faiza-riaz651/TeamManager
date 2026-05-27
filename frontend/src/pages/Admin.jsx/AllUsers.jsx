@@ -1,9 +1,13 @@
 import React from "react";
 import { useGetAllUsersQuery } from "../../redux/api/userApiSlice.js";
+import Loader from "../../components/Loader.jsx";
+import ErrorHandler from "../../components/ErrorHandler.jsx";
 
 const AllUsers = () => {
-  const { data: allUsers } = useGetAllUsersQuery();
+  const { data: allUsers, isLoading, error } = useGetAllUsersQuery();
   console.log(allUsers);
+  if (isLoading) return <Loader />;
+  if (error) return <ErrorHandler error={error} />;
 
   return (
     <div className=" mt-8 md:ml-10  ml-2">

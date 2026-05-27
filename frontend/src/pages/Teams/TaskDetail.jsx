@@ -12,6 +12,8 @@ import {
 } from "../../redux/api/taskApiSlice.js";
 import { useLocation } from "react-router-dom";
 import UpdateTask from "./UpdateTask.jsx";
+import Loader from "../../components/Loader.jsx";
+import ErrorHandler from "../../components/ErrorHandler.jsx";
 
 const TaskDetail = () => {
   const navigateTo = useNavigate();
@@ -31,6 +33,8 @@ const TaskDetail = () => {
       toast.error(error.message);
     }
   };
+  if (isLoading) return <Loader />;
+  if (error) return <ErrorHandler error={error} />;
   return (
     <>
       {task ? (

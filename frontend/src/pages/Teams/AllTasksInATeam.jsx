@@ -15,8 +15,7 @@ const AllTasksInATeam = () => {
     isError,
     error,
   } = useGetAllTasksInTeamQuery(teamId);
-  // console.log(allTasks);
-  // console.log(location);
+
   if (isLoading) {
     <Loader />;
   }

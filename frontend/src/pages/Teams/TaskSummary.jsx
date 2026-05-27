@@ -5,7 +5,7 @@ import TaskSummaryChart from "./TaskSummaryChart";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import Loader from "../../components/Loader";
-// import Error from "../../components/Error";
+import ErrorHandler from "../../components/ErrorHandler";
 const TaskSmmary = () => {
   // const path = useSelector((state) => state.prevPathInfo);
   const {
@@ -27,7 +27,7 @@ const TaskSmmary = () => {
 
   if (isLoading) return <Loader />;
 
-  // if (isError) return <Error error={error} />;
+  if (isError) return <ErrorHandler error={error} />;
 
   return (
     <div className="ml-4 w-[30rem] md:w-[50rem] mr-3 border-2 border-gray-400 rounded-lg flex flex-col mt-5 ">

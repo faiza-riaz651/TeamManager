@@ -8,16 +8,20 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { CiCircleMinus } from "react-icons/ci";
 import { toast } from "react-toastify";
 import { useSelector } from "react-redux";
+import Loader from "../../components/Loader.jsx";
+import ErrorHandler from "../../components/ErrorHandler.jsx";
 
 const AllTeams = () => {
   const { pathname } = useLocation();
   const parentPath = pathname?.split("/").at(1);
-  const { data: managerTeams, refetch: managerRefetch } = useViewAllTeamsQuery(
-    undefined,
-    {
-      skip: parentPath !== "manager",
-    },
-  );
+  const {
+    data: managerTeams,
+    refetch: managerRefetch,
+    isLoading,
+    error,
+  } = useViewAllTeamsQuery(undefined, {
+    skip: parentPath !== "manager",
+  });
 
   const { data: adminTeams, refetch: adminRefetch } =
     useGetAllTeamsByAdminQuery(undefined, {
@@ -54,6 +58,9 @@ const AllTeams = () => {
   useEffect(() => {
     refetch();
   }, []);
+
+  if (isLoading) return <Loader />;
+  if (error) return <ErrorHandler error={error} />;
   return (
     <div className="bg-gray-600 h-screen  text-white">
       <div className="flex md:justify-center ml-4 pt-4 text-2xl  font-bold    underline underline-offset-2 decoration-2 ">
