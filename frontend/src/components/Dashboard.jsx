@@ -8,6 +8,7 @@ const Dashboard = ({ list }) => {
         <Link
           to=""
           className="block w-full text-wrap p-2  font-semibold hover:bg-gray-600 hover:text-white hover:border  hover:rounded-md hover:underline  hover:underline-offset-2  hover:decoration-white"
+          to={item?.itemLink}
         >
           {item?.menuItem}
         </Link>

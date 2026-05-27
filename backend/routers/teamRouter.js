@@ -11,6 +11,7 @@ import {
   isTeamManager,
   viewMyTeams,
   allTeamsByAdmin,
+  teamMem,
   deleteTeam,
 } from "../controllers/teamControllers.js";
 const teamRouter = express.Router();
@@ -32,5 +33,8 @@ teamRouter
 teamRouter.route("/allMyTeams").get(isAuthenticated, isManager, viewMyTeams);
 
 teamRouter.route("/allTeams").get(isAuthenticated, isAdmin, allTeamsByAdmin);
+// teamRouter
+//   .route("/team/:_id")
+//   .get(isAuthenticated, isManager, isTeamManager, teamMem);
 
 export default teamRouter;

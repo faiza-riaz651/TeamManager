@@ -8,7 +8,16 @@ import { RouterProvider } from "react-router-dom";
 import { store } from "./redux/store.js";
 import Register from "./pages/Users/Register.jsx";
 import Login from "./pages/Users/Login.jsx";
-
+import CreateTeam from "./pages/Teams/CreateTeam.jsx";
+import Manager from "./pages/Teams/Manager.jsx";
+import AllTeams from "./pages/Teams/AllTeams.jsx";
+import CreateTask from "./pages/Teams/CreateTask.jsx";
+import AllTasksInATeam from "./pages/Teams/AllTasksInATeam.jsx";
+import Staff from "./pages/Staff/Staff.jsx";
+import ViewMyTasks from "./pages/Staff/viewMyTasks.jsx";
+import TaskDetail from "./pages/Teams/TaskDetail.jsx";
+import TaskSmmary from "./pages/Teams/TaskSummary.jsx";
+// import TaskSummaryChart from "./pages/Teams/TaskSummaryChart.jsx";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -16,6 +25,38 @@ const router = createBrowserRouter([
     children: [
       { path: "/register", element: <Register /> },
       { path: "/login", element: <Login /> },
+      {
+        path: "/staff",
+        element: <Staff />,
+        children: [
+          { index: true, element: <TaskSmmary /> },
+          { path: "viewMyTasks", element: <ViewMyTasks /> },
+          { path: "taskdetail/:task", element: <TaskDetail /> },
+        ],
+      },
+      {
+        path: "/manager",
+        element: <Manager />,
+        children: [
+          {
+            path: "createTeam",
+            element: <CreateTeam />,
+          },
+          {
+            path: "viewMyTeams",
+            element: <AllTeams />,
+          },
+          {
+            path: "allTasksByTeam/:team",
+            element: <AllTasksInATeam />,
+          },
+          {
+            path: "createTask",
+            element: <CreateTask />,
+          },
+          { path: "taskdetail/:task", element: <TaskDetail /> },
+        ],
+      },
     ],
   },
 ]);

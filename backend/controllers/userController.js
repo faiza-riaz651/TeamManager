@@ -1,3 +1,4 @@
+import Team from "../models/teamModel.js";
 import { User } from "../models/userModel.js";
 import { hashPassword, confirmPassword } from "../utils/password.js";
 import passport from "passport";
@@ -64,4 +65,16 @@ const viewAllUsersByAdmin = async (req, res, next) => {
   }
 };
 
-export { createUser, logoutUser, viewAllUsersByAdmin };
+const allStaff = async (req, res, next) => {
+  try {
+    const allStaff = await User.find({ role: "Technical Staff" });
+    if (allStaff.length === 0) {
+      return res.status(200).json({ message: "No Team Members" });
+    }
+    return res.status(200).send(allStaff);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export { createUser, logoutUser, viewAllUsersByAdmin, allStaff };

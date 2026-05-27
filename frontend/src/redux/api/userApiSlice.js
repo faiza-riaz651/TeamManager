@@ -26,7 +26,17 @@ const userApiSlice = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ["Users"],
     }),
+
+    getAllStaff: builder.query({
+      query: () => ({
+        url: "users/manager/allStaff",
+      }),
+    }),
   }),
 });
-export const { useRegisterUserMutation, useLoginMutation, useLogoutMutation } =
-  userApiSlice;
+export const {
+  useRegisterUserMutation,
+  useLoginMutation,
+  useLogoutMutation,
+  useGetAllStaffQuery,
+} = userApiSlice;

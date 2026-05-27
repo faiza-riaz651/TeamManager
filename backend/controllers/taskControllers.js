@@ -2,7 +2,7 @@ import Task from "../models/taskModel.js";
 
 const createTask = async (req, res, next) => {
   try {
-    const { taskName, dueDate, description, team, assignedTo, priority } =
+    const { taskName, dueDate, description, team, priority, assignedTo } =
       req.body;
 
     const task = await Task.create({
@@ -27,6 +27,7 @@ const createTask = async (req, res, next) => {
 
 const updateTaskDeadline = async (req, res, next) => {
   try {
+    console.log(req.body);
     const { dueDate } = req.body;
     const newTask = await Task.findOneAndUpdate(
       { _id: req.params._id },
@@ -88,9 +89,6 @@ const viewAllTaskWithinTeam = async (req, res, next) => {
       "assignedTo",
     );
 
-    if (allTasksByTeam.length === 0) {
-      return res.status(404).json({ message: "No Tasks Found!" });
-    }
     return res.status(200).send(allTasksByTeam);
   } catch (error) {
     next(error);
@@ -108,6 +106,21 @@ const TasksUnderStaff = async (req, res, next) => {
     next(error);
   }
 };
+
+const getATask = async (req, res, next) => {
+  try {
+    const task = await Task.findOne({ _id: req?.params?._id }).populate(
+      "assignedTo",
+      "name",
+    );
+    if (!task) {
+      return res.status(404).json({ message: "Task  Not  Found!" });
+    }
+    return res.status(200).send(task);
+  } catch (error) {
+    next(error);
+  }
+};
 export {
   createTask,
   deleteTask,
@@ -115,4 +128,5 @@ export {
   updateTaskStatus,
   viewAllTaskWithinTeam,
   TasksUnderStaff,
+  getATask,
 };

@@ -10,6 +10,7 @@ import {
   updateTaskDeadline,
   updateTaskStatus,
   deleteTask,
+  getATask,
   TasksUnderStaff,
   viewAllTaskWithinTeam,
 } from "../controllers/taskControllers.js";
@@ -22,10 +23,14 @@ taskRouter
 taskRouter
   .route("/task/statusUpdate/:_id")
   .put(isAuthenticated, isStaff, updateTaskStatus);
-taskRouter.route("/task/:_id").delete(isAuthenticated, isManager, deleteTask);
-
-taskRouter.route("/allTasks").get(isAuthenticated, isStaff, TasksUnderStaff);
+taskRouter
+  .route("/task/:_id")
+  .delete(isAuthenticated, isManager, deleteTask)
+  .get(isAuthenticated, getATask);
 taskRouter
   .route("/allTasksInTeam/:team")
   .get(isAuthenticated, isNotStaff, viewAllTaskWithinTeam);
+
+taskRouter.route("/allTasks").get(isAuthenticated, isStaff, TasksUnderStaff);
+
 export default taskRouter;

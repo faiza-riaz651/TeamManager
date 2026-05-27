@@ -28,46 +28,51 @@ const Nav = () => {
     }
   };
   return (
-    <div className="flex  h-16 bg-gray-800 text-white items-center  justify-between p-4 relative">
+    <div className="flex  h-16 bg-gray-800 text-white items-center  md:gap-x-40 p-4 relative w-full     ">
       <div className="text-xl  font-bold underline underline-offset-2 decoration-2 md:text-nowrap  ">
         Team Desk!
       </div>
-      {user && (
-        <>
-          <div className="border rounded-md ml-[4rem] md:w-[30%] md:ml-[25%]  mr-2 ">
-            <input
-              type="text"
-              placeholder="Search  tasks "
-              className="py-2.5 pl-4  md:w-full "
-            />
-          </div>
+      <div className="flex  items-center  justify-between gap-x-1    w-[80%] ">
+        {user && (
+          <>
+            <div className="border rounded-md w-[50%]   ">
+              <input
+                type="text"
+                placeholder="Search  tasks "
+                className="py-2.5 pl-4  md:w-full "
+              />
+            </div>
 
-          <button className="ml-auto mx-2  " to="logout" onClick={handleLogout}>
-            Logout
-          </button>
+            <div className="flex  gap-x-2 md:gap-x-10">
+              <button className=" " to="logout" onClick={handleLogout}>
+                Logout
+              </button>
 
-          <div
-            className="ml-auto mx-2 cursor-pointer "
-            onClick={() => setDashboard((dashboard) => !dashboard)}
-          >
-            {user?.role === "Technical Staff"
-              ? "Staff Dashboard"
-              : `${user?.role} Dashboard`}
-          </div>
-        </>
-      )}
+              <div
+                className="cursor-pointer "
+                onClick={() => setDashboard((dashboard) => !dashboard)}
+              >
+                {user?.role === "Technical Staff"
+                  ? "Staff Dashboard"
+                  : `${user?.role} Dashboard`}
+              </div>
+            </div>
+          </>
+        )}
+      </div>
 
       {user === null && (
-        <div className="ml-auto">
-          <Link className=" mx-6  " to="login">
+        <div className="flex  gap-x-1 md:gap-x-10">
+          <Link className="   " to="login">
             Login
           </Link>
 
-          <Link className="mx-6  " to="register">
+          <Link className=" " to="register">
             Register
           </Link>
         </div>
       )}
+
       {dashboard && (
         <>
           {user?.role === "Admin" && (
@@ -82,13 +87,25 @@ const Nav = () => {
           {user?.role === "Manager" && (
             <Dashboard
               list={[
-                { menuItem: "View All Team Members", itemLink: "" },
-                { menuItem: "View All Tasks", itemLink: "" },
+                {
+                  menuItem: "View All Teams",
+                  itemLink: "/manager/viewMyTeams",
+                },
+                {
+                  menuItem: "Create  Team",
+                  itemLink: "/manager/createTeam",
+                },
+                { menuItem: "Create Task", itemLink: "/manager/createTask" },
               ]}
             />
           )}
           {user?.role === "Technical Staff" && (
-            <Dashboard list={[{ menuItem: "View  My Tasks", itemLink: "" }]} />
+            <Dashboard
+              list={[
+                { menuItem: "View  My Tasks", itemLink: "/staff/viewMyTasks" },
+                { menuItem: "View  Task  Summary", itemLink: "/staff" },
+              ]}
+            />
           )}
         </>
       )}

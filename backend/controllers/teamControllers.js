@@ -115,6 +115,20 @@ const allTeamsByAdmin = async (req, res, user) => {
     next(error);
   }
 };
+const teamMem = async (req, res, next) => {
+  try {
+    const teamMems = await Team.find({ _id: req.params._id }).populate(
+      "teamMembers",
+    );
+    if (teamMems.length === 0) {
+      return res.status(404).json({ message: "Not One In Team!" });
+    }
+
+    return res.status(200).send(teamMems);
+  } catch (error) {
+    next(error);
+  }
+};
 
 export {
   createTeam,
@@ -124,4 +138,5 @@ export {
   deleteTeam,
   viewMyTeams,
   allTeamsByAdmin,
+  teamMem,
 };
