@@ -26,6 +26,10 @@ function App() {
         parentPath !== "manager" &&
         navigateTo("/manager/viewMyTeams");
     }
+
+    {
+      user?.role === "Admin" && parentPath !== "admin" && navigateTo("/admin");
+    }
   }, [user, parentPath, navigateTo]);
   return (
     <>

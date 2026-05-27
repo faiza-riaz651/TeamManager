@@ -32,6 +32,12 @@ const userApiSlice = apiSlice.injectEndpoints({
         url: "users/manager/allStaff",
       }),
     }),
+
+    getAllUsers: builder.query({
+      query: () => ({
+        url: "/users/admin/users",
+      }),
+    }),
   }),
 });
 export const {
@@ -39,4 +45,5 @@ export const {
   useLoginMutation,
   useLogoutMutation,
   useGetAllStaffQuery,
+  useGetAllUsersQuery,
 } = userApiSlice;

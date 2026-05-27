@@ -1,5 +1,6 @@
 import Team from "../models/teamModel.js";
 import mongoose from "mongoose";
+import Task from "../models/taskModel.js";
 
 const isTeamManager = async (req, res, next) => {
   try {
@@ -66,13 +67,19 @@ const removeTeamMemeber = async (req, res, next) => {
     const mems = await Team.findOneAndUpdate(
       { _id: req.params._id },
       {
-        $pull: { teamMembers: new mongoose.Types.ObjectId(req.body.member) },
+        $pull: { teamMembers: req.body.member },
       },
-      {
-        returnDocument: "after",
-      },
+      { returnDocument: "after" },
     );
+
     console.log(mems);
+
+    const taskDel = await Task.deleteOne({
+      assignedTo: req.body.member,
+    });
+
+    console.log(taskDel);
+
     return res.status(200).send(mems);
   } catch (error) {
     next(error);
@@ -106,7 +113,7 @@ const viewMyTeams = async (req, res, next) => {
 
 const allTeamsByAdmin = async (req, res, user) => {
   try {
-    const teams = await Team.find({}).populate("teamManager");
+    const teams = await Team.find({}).populate("teamMembers", "name");
     if (teams.length === 0) {
       return res.status(404).json({ message: "Not Teams Yet!" });
     }

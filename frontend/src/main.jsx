@@ -17,7 +17,9 @@ import Staff from "./pages/Staff/Staff.jsx";
 import ViewMyTasks from "./pages/Staff/viewMyTasks.jsx";
 import TaskDetail from "./pages/Teams/TaskDetail.jsx";
 import TaskSmmary from "./pages/Teams/TaskSummary.jsx";
-// import TaskSummaryChart from "./pages/Teams/TaskSummaryChart.jsx";
+import AddTeamMembers from "./pages/Teams/AddTeamMembers.jsx";
+import Admin from "./pages/Admin.jsx/Admin.jsx";
+import AllUsers from "./pages/Admin.jsx/AllUsers.jsx";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -35,6 +37,21 @@ const router = createBrowserRouter([
         ],
       },
       {
+        path: "/admin",
+        element: <Admin />,
+        children: [
+          { index: true, element: <AllUsers /> },
+          {
+            path: "viewMyTeams",
+            element: <AllTeams />,
+          },
+          {
+            path: "allTasksByTeam/:team",
+            element: <AllTasksInATeam />,
+          },
+        ],
+      },
+      {
         path: "/manager",
         element: <Manager />,
         children: [
@@ -42,6 +59,7 @@ const router = createBrowserRouter([
             path: "createTeam",
             element: <CreateTeam />,
           },
+          { path: "addMembers", element: <AddTeamMembers /> },
           {
             path: "viewMyTeams",
             element: <AllTeams />,

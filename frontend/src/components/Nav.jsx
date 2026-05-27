@@ -78,9 +78,8 @@ const Nav = () => {
           {user?.role === "Admin" && (
             <Dashboard
               list={[
-                { menuItem: "View All Users", itemLink: "" },
-                { menuItem: "View All Teams", itemLink: "" },
-                { menuItem: "View All Tasks", itemLink: "" },
+                { menuItem: "View All Users", itemLink: "/admin" },
+                { menuItem: "View All Teams", itemLink: "/admin/viewMyTeams" },
               ]}
             />
           )}
